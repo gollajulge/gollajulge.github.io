@@ -9,7 +9,7 @@ items = [i for i in json.loads((ROOT / "items.json").read_text(encoding="utf-8")
 items.sort(key=lambda i: i["no"], reverse=True)
 e = html.escape
 
-chips = "".join(f'<a class="chip" href="#n{e(i["no"])}">{e(i["no"])}</a>' for i in items)
+chips = "".join(f'<a class="chip" href="#n{e(i["no"])}">{e(i["no"])}</a>' for i in sorted(items, key=lambda i: i["no"]))
 
 cards = []
 for k, i in enumerate(items):
